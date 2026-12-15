@@ -1,45 +1,51 @@
 package org.tnsif.cg.c2tc.oops;
 
-class BankAccount2
+class BankAccount2 //parent class
 {
 	double balance=20000;
-	void deposit(double amount) {
-		if(amount>0) {
+	
+	void deposit(double amount)
+	{
+		if(amount>0)
+		{
 			balance=balance+amount;
-			System.out.println("Deposit Successfull");
-			
+			System.out.println("Deposit successful");
 		}
-		else {
+		else
+		{
 			System.out.println("Invalid amount");
-			
 		}
-	}
-
-
-class SavingAccoount extends BankAccount2
-{
-	void calculateInterest() {
-		double interest=balanace*5/100;
 	}
 }
 
-
-class CurrentAccount extend BankAccount2
+class SavingAccount extends BankAccount2 //sub class
 {
-	void withDraw(double amount) {
-		double  overdraftLimit=10000;
-		if(amount <=balance+overdraftLimit) {
+	void calculateInterest()
+	{
+		double interest=balance*5/100;
+		System.out.println("Inetrest "+interest);
+	}
+}
+class CurrentAccount extends BankAccount2 //sub class
+{
+	void withDraw(double amount)
+	{
+		double overdraftLimit=10000;
+		
+		if(amount<=balance+overdraftLimit)
+		{
 			balance=balance-amount;
-			System.out.println("withdRaw successfull");
-			System.out.printl("balance:"+balance);
-		}
-		else {
-			System.out.println("overdraft limit exceeded");
-		}
+			System.out.println("Withdraw successful");
+			System.out.println("balance: "+balance);
 			
 		}
-		
+		else
+		{
+			System.out.println("Overdraft limit exceeded");
+		}
 	}
+}
+
 
 public class HierarchicalInheritanceDemo {
 
