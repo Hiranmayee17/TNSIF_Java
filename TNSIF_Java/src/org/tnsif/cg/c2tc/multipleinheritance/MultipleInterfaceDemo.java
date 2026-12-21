@@ -20,7 +20,7 @@ class smartphone implements camera, musicplayer{
 	}	
 }
 
-public class MultipleInheritanceDemo {
+public class MultipleInterfaceDemo {
 
 	public static void main(String[] args) {
 		smartphone smart=new smartphone();
